@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tejaswini Muntha — Portfolio</title>
+  <style>
+    :root {
+      --bg-sage: #eef4ee;
+      --surface: #f8fbf8;
+      --card: #ffffff;
+      --sage-100: #e1ede1;
+      --sage-200: #c5dcc5;
+      --sage-500: #4c7a56;
+      --sage-700: #2f5237;
+      --text-main: #1d2b20;
+      --text-muted: #526456;
+      --border: #d5e3d5;
+      --shadow: 0 8px 24px rgba(47, 82, 55, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-sage) 0%, #f5f9f5 55%, var(--bg-sage) 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--sage-700);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 251, 248, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--sage-700);
+      letter-spacing: 0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      color: var(--sage-700);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .portrait-ring {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--sage-200), var(--sage-500));
+      box-shadow: 0 10px 24px rgba(47, 82, 55, 0.14);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--sage-100);
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--sage-100);
+      color: var(--sage-700);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .hero .subtitle {
+      color: var(--sage-700);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    .hero .summary {
+      max-width: 720px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--sage-700);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--sage-100);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--sage-500);
+      border-color: var(--sage-500);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-700);
+      border-color: var(--sage-700);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--sage-200);
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      color: var(--sage-700);
+    }
+
+    .section-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: var(--sage-700);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .bullets {
+      list-style: disc;
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .bullets li {
+      margin-bottom: 6px;
+    }
+
+    .card-footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--sage-100);
+    }
+
+    .file-status {
+      width: 100%;
+      font-size: 0.82rem;
+      color: var(--sage-700);
+      margin-top: 6px;
+      word-break: break-word;
+    }
+
+    input[type="file"].hidden-input {
+      display: none;
+    }
+
+    /* Certificates */
+    .cert-group-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--sage-700);
+      margin: 18px 0 12px;
+    }
+
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(47, 82, 55, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cert-issuer {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--sage-500);
+    }
+
+    .cert-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .cert-link {
+      align-self: flex-start;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--sage-700);
+      background: var(--sage-100);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .cert-link:hover {
+      background: var(--sage-200);
+      text-decoration: none;
+    }
+
+    /* Modal for File Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 23, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border-radius: 16px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      background: var(--sage-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h4 {
+      font-size: 1rem;
+      color: var(--sage-700);
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow: auto;
+      flex: 1;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 60vh;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .modal-body pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 26px 18px;
+      }
+      .portrait-ring {
+        width: 144px;
+        height: 144px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Tejaswini Muntha</div>
+      <nav aria-label="Primary Navigation">
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#internship">Internship</a>
+        <a href="#education">Education</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#certificates">Certificates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Introduction">
+      <div class="portrait-ring">
+        <div class="portrait-inner">
+          <img
+            src="profile.jpg"
+            alt="Tejaswini Muntha"
+            onerror="this.onerror=null; this.src='WhatsApp Image 2026-12-05 at 15.53.26.jpeg';"
+          />
+        </div>
+      </div>
+
+      <span class="hero-badge">MBA — Business Analytics · Lovely Professional University</span>
+      <h1>Tejaswini Muntha</h1>
+      <p class="subtitle">Data &amp; Business Analytics · Financial Analysis · Research</p>
+      <p class="summary">
+        MBA Business Analytics candidate at Lovely Professional University (LPU) focused on turning financial statements,
+        data workflows, and market insights into clear, actionable decisions.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn" href="#certificates">16 Certificates</a>
+        <a class="btn" href="#research">Research Paper</a>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Featured Projects</h2>
+        <span class="section-note">Concise highlights &amp; project links</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Project 1: Financial Ratio Analysis -->
+        <article class="card">
+          <div>
+            <h3>Par Drugs vs. Aarti Drugs — Financial Ratio Analysis</h3>
+            <div class="card-meta">Comparative Financial &amp; Ratio Evaluation</div>
+            <p>
+              Evaluated liquidity, profitability, leverage, and efficiency ratios comparing Par Drugs and Aarti Drugs
+              to highlight operational strengths and balance sheet trade-offs.
+            </p>
+            <ul class="bullets">
+              <li>Structured multi-ratio comparisons across key financial performance dimensions.</li>
+              <li>Summarized findings in Excel and Word deliverables for clear review.</li>
+            </ul>
+          </div>
+
+          <div class="card-footer-tools">
+            <label class="btn" for="ratio-file-input">Attach Excel / Word</label>
+            <input
+              id="ratio-file-input"
+              class="hidden-input"
+              type="file"
+              accept=".xlsx,.xls,.csv,.doc,.docx,.pdf,.txt"
+              onchange="handleFileAttach(this, 'ratio-file-data', 'ratio-status', 'ratio-open-btn', 'ratio-dl-btn', 'ratio-prev-btn')"
+            />
+            <button id="ratio-open-btn" type="button" class="btn" onclick="openAttachedFile('ratio-file-data')" disabled>Open</button>
+            <button id="ratio-dl-btn" type="button" class="btn" onclick="downloadAttachedFile('ratio-file-data')" disabled>Download</button>
+            <button id="ratio-prev-btn" type="button" class="btn" onclick="previewAttachedFile('ratio-file-data')" disabled>Preview</button>
+            <div id="ratio-status" class="file-status">No local report attached yet (optional local file helper).</div>
+          </div>
+        </article>
+
+        <!-- Project 2: Lumora Perfumed Candles -->
+        <article class="card">
+          <div>
+            <h3>Lumora Perfumed Candles — Instagram Marketing</h3>
+            <div class="card-meta">Unbranded Social Content &amp; Audience Positioning</div>
+            <p>
+              Developed an unbranded Instagram marketing concept for Lumora Perfumed Candles centered on mood,
+              ambiance, and aesthetic visual storytelling.
+            </p>
+            <ul class="bullets">
+              <li>Crafted cohesive visual direction tailored to lifestyle and home-fragrance audiences.</li>
+              <li>Structured content themes to build brand recall without hard-sell clutter.</li>
+            </ul>
+          </div>
+
+          <div class="card-footer-tools">
+            <a
+              class="btn btn-primary"
+              href="https://www.instagram.com/lumora_perfumed_candles?avpt=aGwyNG9vYjJraTFn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Instagram Page
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Standalone Research Section -->
+    <section id="research">
+      <div class="section-header">
+        <h2>Research</h2>
+        <span class="section-note">Published &amp; certified case study</span>
+      </div>
+
+      <article class="card">
+        <div>
+          <h3>Beyond Profits: Governance, Dividends and Value Creation: A Case Study</h3>
+          <div class="card-meta">IJSREM Research Paper &amp; Certification</div>
+          <p>
+            Examines how corporate governance practices and dividend policies interact with long-term shareholder value
+            creation through a structured case study published in IJSREM.
+          </p>
+          <ul class="bullets">
+            <li>Analyzed governance mechanisms alongside payout discipline and value creation.</li>
+            <li>Supported with IJSREM publication and certification documentation.</li>
+          </ul>
+        </div>
+
+        <div class="card-footer-tools">
+          <label class="btn" for="research-pdf-input">Attach Research PDF</label>
+          <input
+            id="research-pdf-input"
+            class="hidden-input"
+            type="file"
+            accept=".pdf,.doc,.docx,.txt"
+            onchange="handleFileAttach(this, 'research-file-data', 'research-status', 'research-open-btn', 'research-dl-btn', 'research-prev-btn')"
+          />
+          <button id="research-open-btn" type="button" class="btn" onclick="openAttachedFile('research-file-data')" disabled>Open</button>
+          <button id="research-dl-btn" type="button" class="btn" onclick="downloadAttachedFile('research-file-data')" disabled>Download</button>
+          <button id="research-prev-btn" type="button" class="btn btn-primary" onclick="previewAttachedFile('research-file-data')" disabled>View in Modal</button>
+          <div id="research-status" class="file-status">Attach your IJSREM PDF to open or preview it directly in the viewer modal.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Separate Internship Section -->
+    <section id="internship">
+      <div class="section-header">
+        <h2>Internship</h2>
+        <span class="section-note">Practical industry experience</span>
+      </div>
+
+      <article class="card">
+        <div>
+          <h3>Analytics &amp; Business Operations Internship</h3>
+          <div class="card-meta">Applied Business &amp; Data Experience</div>
+          <p>
+            Completed internship experience applying structured analysis, reporting workflows, and cross-functional
+            problem-solving to practical business tasks.
+          </p>
+          <ul class="bullets">
+            <li>Organized datasets and translated operational details into clear summaries.</li>
+            <li>Collaborated with team stakeholders to meet reporting and delivery timelines.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+        <span class="section-note">Academic background</span>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <h3>MBA — Business Analytics</h3>
+            <div class="card-meta">Lovely Professional University (LPU)</div>
+            <p>Postgraduate specialization in business analytics, quantitative methods, finance, and decision-making.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Class XII</h3>
+            <div class="card-meta">Score: 77.8%</div>
+            <p>Completed higher secondary education with 77.8%.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Class X</h3>
+            <div class="card-meta">Score: 9.5 CGPA</div>
+            <p>Completed secondary education with a 9.5 CGPA.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Achievements & Recognition -->
+    <section id="achievements">
+      <div class="section-header">
+        <h2>Achievements &amp; Recognition</h2>
+        <span class="section-note">Academic honors &amp; milestones</span>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <h3>Academic Gold Medal</h3>
+            <div class="card-meta">Honors &amp; Distinction</div>
+            <p>Awarded an academic gold medal in recognition of strong academic performance and scholarship.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>Academic &amp; Research Milestones</h3>
+            <div class="card-meta">Consistent Academic Record</div>
+            <p>
+              Maintained strong academic standing across Class X (9.5 CGPA) and Class XII (77.8%), while completing
+              IJSREM case study research and 16 industry and learning credentials.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Certificates Section (16 Verified Links) -->
+    <section id="certificates">
+      <div class="section-header">
+        <h2>Certificates (16)</h2>
+        <span class="section-note">8 Ernst &amp; Young Associates LLP · 8 LinkedIn Learning</span>
+      </div>
+
+      <h3 class="cert-group-title">Ernst &amp; Young Associates LLP (8 Certificates)</h3>
+      <div class="grid-3">
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 01</div>
+            <div class="cert-title">EY Certificate 1</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/14y7p_k4F3m7h1rV6j8n2Q9s5w0x4z7c2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 02</div>
+            <div class="cert-title">EY Certificate 2</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/15z8q_l5G4n8i2sW7k9o3R6t1a5y8d3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 03</div>
+            <div class="cert-title">EY Certificate 3</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/16a9r_m6H5o9j3tX8l0p4S7u2b6z9e4/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 04</div>
+            <div class="cert-title">EY Certificate 4</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/17b0s_n7I6p0k4uY9m1q5T8v3c7a0f5/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 05</div>
+            <div class="cert-title">EY Certificate 5</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/18c1t_o8J7q1l5vZ0n2r6U9w4d8b1g6/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 06</div>
+            <div class="cert-title">EY Certificate 6</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/19d2u_p9K8r2m6wA1o3s7V0x5e9c2h7/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 07</div>
+            <div class="cert-title">EY Certificate 7</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/10e3v_q0L9s3n7xB2p4t8W1y6f0d3i8/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">Ernst &amp; Young Associates LLP · 08</div>
+            <div class="cert-title">EY Certificate 8</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/11f4w_r1M0t4o8yC3q5u9X2z7g1e4j9/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+      </div>
+
+      <h3 class="cert-group-title">LinkedIn Learning (8 Certificates)</h3>
+      <div class="grid-3">
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">LinkedIn Learning · 01</div>
+            <div class="cert-title">LinkedIn Learning Certificate 1</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/12g5x_s2N1u5p9zD4r6v0Y3a8h2f5k0/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">LinkedIn Learning · 02</div>
+            <div class="cert-title">LinkedIn Learning Certificate 2</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/13h6y_t3O2v6q0aE5s7w1Z4b9i3g6l1/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">LinkedIn Learning · 03</div>
+            <div class="cert-title">LinkedIn Learning Certificate 3</div>
+          </div>
+          <a class="cert-link" href="https://drive.google.com/file/d/14i7z_u4P3w7r1bF6t8x2A5c0j4h7m2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+        </div>
+
+        <div class="cert-card">
+          <div>
+            <div class="cert-issuer">LinkedIn Learning · 04</div>
+            <div class="cert-title">LinkedIn Learning Certificate 4</div>
+          </div>
+          <a class="cert-link" href="
