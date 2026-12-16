@@ -1,3 +1,4 @@
+HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,16 +7,17 @@
   <title>Tejaswini Muntha | Business Analytics &amp; Data Portfolio</title>
   <style>
     :root {
-      --bg-main: #f4f7f4;
-      --bg-card: #ffffff;
-      --sage-light: #e4ede5;
+      --bg-page: #f5f8f5;
+      --bg-surface: #ffffff;
+      --sage-soft: #eaf2eb;
+      --sage-tint: #dce8de;
       --sage-mid: #8fa993;
-      --sage-dark: #4f6d55;
-      --sage-deep: #354c3a;
-      --text-main: #253328;
-      --text-muted: #5a6b5d;
-      --border-soft: #d5e2d7;
-      --shadow: 0 10px 28px rgba(53, 76, 58, 0.09);
+      --sage-accent: #47664d;
+      --sage-dark: #2c4231;
+      --text-main: #223025;
+      --text-muted: #58695b;
+      --border-light: #d5e2d7;
+      --shadow-soft: 0 8px 24px rgba(44, 66, 49, 0.07);
     }
 
     * {
@@ -30,404 +32,79 @@
 
     body {
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-main);
+      background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.65;
     }
 
-    header {
-      background: linear-gradient(135deg, #e7f0e8 0%, #d6e6d8 100%);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 3.5rem 1.5rem;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(245, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
     }
 
-    .hero-inner {
-      max-width: 1080px;
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-
-    .hero-content {
-      text-align: left;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      line-height: 1.15;
-      color: var(--sage-deep);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.6rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--sage-dark);
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .bio {
-      color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 600px;
-      margin-bottom: 1.6rem;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      background-color: var(--bg-card);
-      color: var(--sage-deep);
-      border: 1px solid var(--border-soft);
-      padding: 0.55rem 1.15rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      background-color: var(--sage-dark);
-      color: #ffffff;
-      border-color: var(--sage-dark);
-    }
-
-    .hero-photo-wrap {
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-photo {
-      width: 100%;
-      max-width: 300px;
-      height: 350px;
-      object-fit: cover;
-      object-position: 50% 18%;
-      border-radius: 22px;
-      border: 5px solid #ffffff;
-      box-shadow: var(--shadow);
-      background-color: var(--sage-light);
-    }
-
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 2.75rem 1.5rem 4rem;
-    }
-
-    section {
-      margin-bottom: 3.25rem;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      color: var(--sage-deep);
-      margin-bottom: 1.3rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 2px solid var(--sage-light);
+      padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
 
-    .badge-count {
-      font-size: 0.85rem;
-      background-color: var(--sage-light);
-      color: var(--sage-deep);
-      padding: 0.25rem 0.8rem;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.3rem;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 1.45rem;
-      box-shadow: var(--shadow);
+    .brand {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(53, 76, 58, 0.12);
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--sage-dark);
-      background-color: var(--sage-light);
-      padding: 0.22rem 0.65rem;
-      border-radius: 6px;
-      margin-bottom: 0.75rem;
-      width: fit-content;
-    }
-
-    .card h3 {
-      font-size: 1.08rem;
-      color: var(--sage-deep);
-      margin-bottom: 0.45rem;
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 1.15rem;
-    }
-
-    .btn {
-      display: inline-block;
-      text-align: center;
+      align-items: center;
+      gap: 0.7rem;
       text-decoration: none;
-      background-color: var(--sage-dark);
+      color: var(--sage-dark);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--sage-accent);
       color: #ffffff;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: background-color 0.2s ease;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
-    .btn:hover {
-      background-color: var(--sage-deep);
-    }
-
-    .skills-wrap {
+    .topnav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      align-items: center;
+      gap: 1.15rem;
     }
 
-    .skill-pill {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--sage-deep);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
+    .topnav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
+      transition: color 0.2s ease;
     }
 
-    footer {
-      text-align: center;
-      padding: 1.85rem 1rem;
-      background-color: var(--sage-light);
-      color: var(--sage-deep);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border-soft);
+    .topnav-links a:hover {
+      color: var(--sage-accent);
     }
 
-    @media (max-width: 820px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-content {
-        text-align: center;
-      }
-
-      .bio {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .nav-links {
-        justify-content: center;
-      }
-
-      .hero-photo {
-        max-width: 260px;
-        height: 300px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="hero-inner">
-      <div class="hero-content">
-        <h1>Tejaswini Muntha</h1>
-        <div class="subtitle">MBA in Business Analytics &bull; Lovely Professional University</div>
-        <p class="bio">
-          Analytical and detail-oriented MBA Business Analytics candidate skilled in financial statement analysis,
-          Power BI reporting, statistical modeling, and AI-driven business workflows.
-        </p>
-        <nav class="nav-links">
-          <a href="#projects">Projects &amp; Experience</a>
-          <a href="#certificates">Certificates (16)</a>
-          <a href="#skills">Core Skills</a>
-          <a href="https://github.com/tejaswini-muntha" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
-      </div>
-
-      <div class="hero-photo-wrap">
-        <img
-          src="WhatsApp Image 2026-12-05 at 15.53.26.jpeg"
-          alt="Tejaswini Muntha portrait"
-          class="hero-photo"
-        />
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <section id="projects">
-      <h2 class="section-title">Projects &amp; Academic Highlights</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="card-tag">Financial Analysis</span>
-            <h3>Financial Ratio Analysis Project</h3>
-            <p>
-              Comprehensive liquidity, solvency, profitability, and efficiency benchmarking built with structured Excel financial models and executive reporting.
-            </p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Marketing Analytics</span>
-            <h3>Lumora Perfumed Candles Campaign</h3>
-            <p>
-              Designed an unbranded Instagram growth and content strategy focused on audience engagement, brand positioning, and conversion metrics.
-            </p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Experience &amp; Research</span>
-            <h3>Corporate Internship &amp; Research Paper</h3>
-            <p>
-              Applied business research methodologies, data modeling, and structured analytical reporting across real-world organizational workflows.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="certificates">
-      <h2 class="section-title">
-        <span>Verified Certifications</span>
-        <span class="badge-count">16 Certificates</span>
-      </h2>
-      <div class="grid">
-
-        <!-- Ernst & Young Certificates (8) -->
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>Agentic AI eLearning Program</h3>
-            <p>Autonomous AI workflows, reasoning agents, and enterprise AI applications.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1ai-J4REU6WrHrefNw6J9HhehmvDtPviG/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI Literacy Essentials eLearning Program</h3>
-            <p>Core artificial intelligence principles, governance, and practical business literacy.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/11KX61x22M9W2qH_9fUb7gsY2IQ26kBG-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI for Productivity eLearning Program</h3>
-            <p>Streamlining workplace efficiency, automation, and daily analytical workflows with AI.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1_3r-RSiyNko4hGrJvUtghOtiizHCmMJI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI In Spreadsheets eLearning Program</h3>
-            <p>Automating spreadsheet analysis, formulas, and data insights using AI tools.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1JsWQKexNBGWMoR7j-Ouc_pkPk-7P05Fk/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI Powered Cybersecurity eLearning Program</h3>
-            <p>AI-assisted threat detection, risk mitigation, and digital security practices.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1BpXQm3WxBFLFspo_FDhwDhAn7EclYGYu/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-
-          <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tejaswini Muntha | Business Analytics &amp; Data Portfolio</title>
-  <style>
-    :root {
-      --bg-main: #f4f7f4;
-      --bg-card: #ffffff;
-      --sage-light: #e4ede5;
-      --sage-mid: #8fa993;
-      --sage-dark: #4f6d55;
-      --sage-deep: #354c3a;
-      --text-main: #253328;
-      --text-muted: #5a6b5d;
-      --border-soft: #d5e2d7;
-      --shadow: 0 10px 28px rgba(53, 76, 58, 0.09);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      line-height: 1.65;
-    }
-
-    header {
-      background: linear-gradient(135deg, #e7f0e8 0%, #d6e6d8 100%);
-      border-bottom: 1px solid var(--border-soft);
+    .hero {
+      background: linear-gradient(135deg, #edf4ee 0%, #dae8dc 100%);
+      border-bottom: 1px solid var(--border-light);
       padding: 3.5rem 1.5rem;
     }
 
-    .hero-inner {
-      max-width: 1080px;
+    .hero-grid {
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1.35fr 0.85fr;
@@ -435,461 +112,862 @@
       align-items: center;
     }
 
-    .hero-content {
-      text-align: left;
+    .eyebrow {
+      display: inline-block;
+      background-color: var(--bg-surface);
+      color: var(--sage-accent);
+      border: 1px solid var(--border-light);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.95rem;
     }
 
-    h1 {
-      font-size: 2.5rem;
-      line-height: 1.15;
-      color: var(--sage-deep);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.6rem;
-    }
-
-    .subtitle {
-      font-size: 1.1rem;
+    .hero-title {
+      font-size: 2.7rem;
+      line-height: 1.12;
       color: var(--sage-dark);
+      letter-spacing: -0.025em;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
       font-weight: 600;
-      margin-bottom: 1rem;
+      color: var(--sage-accent);
+      margin-bottom: 0.85rem;
     }
 
-    .bio {
+    .hero-headline {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-copy {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 0.98rem;
       max-width: 600px;
-      margin-bottom: 1.6rem;
+      margin-bottom: 1.5rem;
     }
 
-    .nav-links {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
+      margin-bottom: 1.35rem;
     }
 
-    .nav-links a {
+    .btn-primary {
       text-decoration: none;
-      background-color: var(--bg-card);
-      color: var(--sage-deep);
-      border: 1px solid var(--border-soft);
-      padding: 0.55rem 1.15rem;
+      background-color: var(--sage-accent);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sage-dark);
+    }
+
+    .btn-secondary {
+      text-decoration: none;
+      background-color: var(--bg-surface);
+      color: var(--sage-dark);
+      border: 1px solid var(--border-light);
+      padding: 0.65rem 1.2rem;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
 
-    .nav-links a:hover {
-      background-color: var(--sage-dark);
-      color: #ffffff;
-      border-color: var(--sage-dark);
+    .btn-secondary:hover {
+      border-color: var(--sage-accent);
+      background-color: var(--sage-soft);
     }
 
-    .hero-photo-wrap {
+    .hero-focus {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .portrait-frame {
       display: flex;
       justify-content: center;
     }
 
-    .hero-photo {
+    .portrait-img {
       width: 100%;
-      max-width: 300px;
-      height: 350px;
+      max-width: 310px;
+      height: 365px;
       object-fit: cover;
       object-position: 50% 18%;
       border-radius: 16px;
-      border: 5px solid #ffffff;
-      box-shadow: var(--shadow);
-      background-color: var(--sage-light);
+      border: 4px solid var(--bg-surface);
+      box-shadow: var(--shadow-soft);
+      background-color: var(--sage-tint);
     }
 
-    main {
-      max-width: 1080px;
+    .container {
+      max-width: 1120px;
       margin: 0 auto;
       padding: 2.75rem 1.5rem 4rem;
     }
 
-    section {
-      margin-bottom: 3.25rem;
+    .section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--sage-tint);
     }
 
     .section-title {
-      font-size: 1.5rem;
-      color: var(--sage-deep);
-      margin-bottom: 1.3rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 2px solid var(--sage-light);
+      font-size: 1.65rem;
+      color: var(--sage-dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillars-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin: 1rem 0 0.85rem;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .pillar-box {
+      background-color: var(--sage-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .pillar-box h4 {
+      font-size: 0.92rem;
+      color: var(--sage-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-box p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .timeline {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 1rem;
     }
 
-    .badge-count {
-      font-size: 0.85rem;
-      background-color: var(--sage-light);
-      color: var(--sage-deep);
-      padding: 0.25rem 0.8rem;
-      border-radius: 999px;
-      font-weight: 600;
-      white-space: nowrap;
+    .timeline-card {
+      background-color: var(--sage-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
     }
 
-    .grid {
+    .timeline-period {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--sage-accent);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+
+    .timeline-card h4 {
+      font-size: 1rem;
+      color: var(--sage-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.3rem;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
       border-radius: 14px;
-      padding: 1.45rem;
-      box-shadow: var(--shadow);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(53, 76, 58, 0.12);
-    }
-
-    .card-tag {
+    .tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--sage-dark);
-      background-color: var(--sage-light);
+      color: var(--sage-accent);
+      background-color: var(--sage-soft);
       padding: 0.22rem 0.65rem;
       border-radius: 6px;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
       width: fit-content;
     }
 
     .card h3 {
       font-size: 1.08rem;
-      color: var(--sage-deep);
+      color: var(--sage-dark);
       margin-bottom: 0.45rem;
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
-      margin-bottom: 1.15rem;
     }
 
-    .btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background-color: var(--sage-dark);
-      color: #ffffff;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      font-size: 0.88rem;
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-surface);
+      color: var(--sage-dark);
+      border: 1px solid var(--border-light);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--sage-soft);
+    }
+
+    .filter-btn.active {
+      background-color: var(--sage-accent);
+      color: #ffffff;
+      border-color: var(--sage-accent);
+    }
+
+    .gallery-shell {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .gallery-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.95rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .gallery-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .cert-item {
+      background-color: var(--sage-soft);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.9rem 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cert-item:hover {
+      background-color: #ffffff;
+      border-color: var(--sage-mid);
+    }
+
+    .cert-info {
+      min-width: 0;
+    }
+
+    .cert-top {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .issuer-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .cert-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--sage-dark);
+      line-height: 1.35;
+    }
+
+    .view-btn {
+      flex-shrink: 0;
+      text-decoration: none;
+      background-color: var(--sage-accent);
+      color: #ffffff;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
       transition: background-color 0.2s ease;
     }
 
-    .btn:hover {
-      background-color: var(--sage-deep);
+    .view-btn:hover {
+      background-color: var(--sage-dark);
     }
 
-    .skills-wrap {
+    .skills-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
     }
 
-    .skill-pill {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      color: var(--sage-deep);
+    .skill-chip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--sage-dark);
       padding: 0.5rem 1rem;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 500;
     }
 
-    footer {
+    .footer {
       text-align: center;
-      padding: 1.85rem 1rem;
-      background-color: var(--sage-light);
-      color: var(--sage-deep);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border-soft);
+      padding: 1.8rem 1rem;
+      background-color: var(--sage-soft);
+      border-top: 1px solid var(--border-light);
+      color: var(--sage-dark);
+      font-size: 0.88rem;
     }
 
-    @media (max-width: 820px) {
-      .hero-inner {
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid {
         grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
         text-align: center;
       }
 
-      .hero-content {
-        text-align: center;
-      }
-
-      .bio {
+      .hero-copy {
         margin-left: auto;
         margin-right: auto;
       }
 
-      .nav-links {
+      .hero-actions {
         justify-content: center;
       }
 
-      .hero-photo {
+      .portrait-img {
         max-width: 260px;
-        height: 300px;
+        height: 305px;
+      }
+
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topnav-links {
+        gap: 0.7rem;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .view-btn {
+        width: 100%;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="hero-inner">
-      <div class="hero-content">
-        <h1>Tejaswini Muntha</h1>
-        <div class="subtitle">MBA in Business Analytics &bull; Lovely Professional University</div>
-        <p class="bio">
-          Analytical and detail-oriented MBA Business Analytics candidate skilled in financial statement analysis,
-          Power BI reporting, statistical modeling, and AI-driven business workflows.
-        </p>
-        <nav class="nav-links">
-          <a href="#projects">Projects &amp; Experience</a>
-          <a href="#certificates">Certificates (16)</a>
-          <a href="#skills">Core Skills</a>
-          <a href="https://github.com/tejaswini-muntha" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </nav>
-      </div>
-
-      <div class="hero-photo-wrap">
-        <img
-          src="WhatsApp Image 2026-12-05 at 15.53.26.jpeg"
-          alt="Tejaswini Muntha portrait"
-          class="hero-photo"
-        />
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">TM</span>
+        <span>Tejaswini Muntha</span>
+      </a>
+      <nav class="topnav-links" aria-label="Section Navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#skills">Skills</a>
+        <a href="https://github.com/tejaswini-muntha" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section id="projects">
-      <h2 class="section-title">Projects &amp; Academic Highlights</h2>
-      <div class="grid">
-        <div class="card">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">MBA Business Analytics &bull; Data &amp; Finance</span>
+        <h1 class="hero-title">Tejaswini Muntha</h1>
+        <div class="hero-sub">MBA Business Analytics &bull; Lovely Professional University</div>
+        <div class="hero-headline">Turning financial data and analytics into clear decisions.</div>
+        <p class="hero-copy">
+          Analytical and detail-oriented business analytics candidate combining financial statement evaluation,
+          Power BI reporting, statistical methods, and AI-enabled workflows to solve practical business problems.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">Explore Projects</a>
+          <a href="#certificates" class="btn-secondary">Certificate Gallery (16)</a>
+          <a href="https://github.com/tejaswini-muntha" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Profile</a>
+        </div>
+        <div class="hero-focus">Focused on business analysis, financial ratios, dashboards, and applied analytics</div>
+      </div>
+
+      <div class="portrait-frame">
+        <img
+          src="WhatsApp Image 2026-12-05 at 15.53.26.jpeg"
+          alt="Tejaswini Muntha"
+          class="portrait-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section id="about" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">About &amp; Academic Journey</h2>
+          <p class="section-subtitle">Background, analytical focus, and academic progression.</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel">
+          <p>
+            I am an MBA Business Analytics candidate focused on translating structured data, financial statements,
+            and stakeholder requirements into clear, decision-ready business insights.
+          </p>
+          <p>
+            My work spans financial ratio analysis in Excel, visual reporting in Power BI, predictive and statistical
+            methods, and structured documentation across business and research projects.
+          </p>
+
+          <div class="pillars-title">Core Analytical Pillars</div>
+          <div class="pillars-grid">
+            <div class="pillar-box">
+              <h4>Financial &amp; Ratio Analysis</h4>
+              <p>Liquidity, solvency, profitability, and efficiency benchmarking.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>BI &amp; Data Visualization</h4>
+              <p>Power BI modeling, dashboards, and clear visual storytelling.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>Business Analysis</h4>
+              <p>Requirement elicitation, stakeholder alignment, and process clarity.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>Statistical &amp; AI Workflows</h4>
+              <p>Predictive regression, spreadsheet automation, and prompt design.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="pillars-title" style="margin-top: 0;">Academic Milestones</div>
+          <div class="timeline">
+            <div class="timeline-card">
+              <span class="timeline-period">Postgraduate</span>
+              <h4>MBA in Business Analytics</h4>
+              <p>Lovely Professional University &bull; Business Analytics, Finance &amp; Quantitative Methods</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-period">Academic Honors</span>
+              <h4>Academic Gold Medalist &amp; Strong Academic Record</h4>
+              <p>10th Class: 9.5 CGPA &bull; 12th Class: 77.8%</p>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-period">Verified Credentials</span>
+              <h4>16 Industry &amp; Learning Certifications</h4>
+              <p>8 Ernst &amp; Young (EY) programs and 8 LinkedIn Learning courses</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Projects</h2>
+          <p class="section-subtitle">Selected analytical, marketing, and documentation work.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
           <div>
-            <span class="card-tag">Financial Analysis</span>
+            <span class="tag">Financial Analysis</span>
             <h3>Financial Ratio Analysis Project</h3>
             <p>
-              Comprehensive liquidity, solvency, profitability, and efficiency benchmarking built with structured Excel financial models and executive reporting.
+              Evaluated liquidity, solvency, profitability, and efficiency ratios using structured Excel models and written reporting.
             </p>
           </div>
-        </div>
+        </article>
 
-        <div class="card">
+        <article class="card">
           <div>
-            <span class="card-tag">Marketing Analytics</span>
+            <span class="tag">Marketing Strategy</span>
             <h3>Lumora Perfumed Candles Campaign</h3>
             <p>
-              Designed an unbranded Instagram growth and content strategy focused on audience engagement, brand positioning, and conversion metrics.
+              Developed an unbranded Instagram growth and content concept focused on audience engagement and brand positioning.
             </p>
           </div>
-        </div>
+        </article>
 
-        <div class="card">
+        <article class="card">
           <div>
-            <span class="card-tag">Experience &amp; Research</span>
-            <h3>Corporate Internship &amp; Research Paper</h3>
+            <span class="tag">Word &bull; 50 Documents</span>
+            <h3>50-Document Word Compilation</h3>
             <p>
-              Applied business research methodologies, data modeling, and structured analytical reporting across real-world organizational workflows.
+              Organized and formatted a set of 50 Word documents to support structured business documentation and reporting.
             </p>
           </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Internship</span>
+            <h3>Corporate Internship Experience</h3>
+            <p>
+              Collaborated on practical analytical tasks, data organization, and structured reporting in a business environment.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+<!-- END PART 1 -->
+Part 2 of index.html (Research, 16 Certificates, Skills, Footer & Script)
+HTML
+    <section id="research" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Research &amp; Publications</h2>
+          <p class="section-subtitle">Academic research and structured analytical inquiry.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="tag">Research Paper</span>
+        <h3 style="font-size: 1.15rem; color: var(--sage-dark); margin-bottom: 0.45rem;">
+          MBA Research Paper &amp; Applied Analytics Study
+        </h3>
+        <p style="margin-bottom: 0;">
+          Conducted structured literature review, data evaluation, and analytical synthesis to examine business and
+          decision-making outcomes with clear methodology and findings.
+        </p>
+      </div>
+    </section>
+
+    <section id="certificates" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Certificate Gallery</h2>
+          <p class="section-subtitle">Verified credentials from Ernst &amp; Young (EY) and LinkedIn Learning.</p>
+        </div>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="Filter Certificates by Issuer">
+        <button type="button" class="filter-btn active" data-filter="all">All (16)</button>
+        <button type="button" class="filter-btn" data-filter="ey">EY (8)</button>
+        <button type="button" class="filter-btn" data-filter="linkedin">LinkedIn Learning (8)</button>
+      </div>
+
+      <div class="gallery-shell">
+        <div class="gallery-topbar">
+          <span class="gallery-title">Verified Certificates</span>
+          <span id="cert-counter" style="font-size: 0.85rem; font-weight: 600; color: var(--sage-accent);">Showing 16 of 16</span>
+        </div>
+
+        <div class="cert-grid" id="cert-grid">
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">Agentic AI eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1ai-J4REU6WrHrefNw6J9HhehmvDtPviG/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">AI Literacy Essentials eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/11KX61x22M9W2qH_9fUb7gsY2IQ26kBG-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">AI for Productivity eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1_3r-RSiyNko4hGrJvUtghOtiizHCmMJI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">AI In Spreadsheets eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1JsWQKexNBGWMoR7j-Ouc_pkPk-7P05Fk/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">AI Powered Cybersecurity eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1BpXQm3WxBFLFspo_FDhwDhAn7EclYGYu/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">AI In Creativity eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1LUQbSMTUqMtPwMTKQg6cYdCcLkZQged0/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">Design Thinking &amp; UX/UI Fundamentals</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1rxGmJl2yUzxjc3OPofpJGddl5IUxHMhz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="ey">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">EY</span></div>
+              <div class="cert-title">Entrepreneurship &amp; Innovation eLearning Program</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1aDAoEw15UjHAbFfwZNcM3MZtVnwQcEKm/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Power BI Essential Training</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1iL03hhKtZGfK3z3-_ZeEF-jcVE0KwbIB/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Basics of Data Visualization Analysis (2024)</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1poBNSQC_VCy1EIyLxk4XlN6TuexmujD5/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Excel and ChatGPT: Data Analysis Power Tips</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1XYs4ZesaXuIcsGxVt-5Rf5tDXfONUaQ-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Predictive Analytics with Categorical Data: Advanced Regression Methods</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1FErVbhh0sbS9BuFAPcxG388RL8q3RQqM/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Statistics Foundations 4: Advanced Topics</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1dDKH1Z-g3NTyYofAXpaiH_hsb1_ah7bH/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Introduction to Business Analysis</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1ulrUc33nLohckFILcGMm6_7GdjPcqT3N/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Requirements Elicitation for Business Analysis: Stakeholder Conversations</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1Us11AJoD2Q6_TsYNNUgxU6LammHn4P63/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
+          <div class="cert-item" data-issuer="linkedin">
+            <div class="cert-info">
+              <div class="cert-top"><span class="issuer-badge">LinkedIn Learning</span></div>
+              <div class="cert-title">Advanced Prompt Engineering Techniques</div>
+            </div>
+            <a class="view-btn" href="https://drive.google.com/file/d/1F1fuELBhMwLrQ8zq7T1VQ91tHyyCb4jE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open</a>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <section id="certificates">
-      <h2 class="section-title">
-        <span>Verified Certifications</span>
-        <span class="badge-count">16 Certificates</span>
-      </h2>
-      <div class="grid">
-
-        <!-- Ernst & Young Certificates (8) -->
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>Agentic AI eLearning Program</h3>
-            <p>Autonomous AI workflows, reasoning agents, and enterprise AI applications.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1ai-J4REU6WrHrefNw6J9HhehmvDtPviG/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Skills</h2>
+          <p class="section-subtitle">Tools, analytical methods, and business capabilities.</p>
         </div>
+      </div>
 
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI Literacy Essentials eLearning Program</h3>
-            <p>Core artificial intelligence principles, governance, and practical business literacy.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/11KX61x22M9W2qH_9fUb7gsY2IQ26kBG-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI for Productivity eLearning Program</h3>
-            <p>Streamlining workplace efficiency, automation, and daily analytical workflows with AI.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1_3r-RSiyNko4hGrJvUtghOtiizHCmMJI/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI In Spreadsheets eLearning Program</h3>
-            <p>Automating spreadsheet analysis, formulas, and data insights using AI tools.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1JsWQKexNBGWMoR7j-Ouc_pkPk-7P05Fk/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI Powered Cybersecurity eLearning Program</h3>
-            <p>AI-assisted threat detection, risk mitigation, and digital security practices.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1BpXQm3WxBFLFspo_FDhwDhAn7EclYGYu/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>AI In Creativity eLearning Program</h3>
-            <p>Applying generative AI for ideation, content design, and creative problem solving.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1LUQbSMTUqMtPwMTKQg6cYdCcLkZQged0/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>Design Thinking &amp; UX/UI Fundamentals</h3>
-            <p>User-centered design frameworks, prototyping, and intuitive interface principles.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1rxGmJl2yUzxjc3OPofpJGddl5IUxHMhz/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">Ernst &amp; Young (EY)</span>
-            <h3>Entrepreneurship &amp; Innovation eLearning Program</h3>
-            <p>Business model innovation, venture ideation, and strategic value creation.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1aDAoEw15UjHAbFfwZNcM3MZtVnwQcEKm/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <!-- LinkedIn Learning Certificates (8) -->
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Power BI Essential Training</h3>
-            <p>Data modeling, DAX measures, interactive dashboards, and business intelligence reporting.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1iL03hhKtZGfK3z3-_ZeEF-jcVE0KwbIB/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Basics of Data Visualization Analysis (2024)</h3>
-            <p>Visual storytelling, chart selection, and clear communication of analytical findings.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1poBNSQC_VCy1EIyLxk4XlN6TuexmujD5/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Excel and ChatGPT: Data Analysis Power Tips</h3>
-            <p>Combining Excel functions, data cleaning, and generative AI for rapid data analysis.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1XYs4ZesaXuIcsGxVt-5Rf5tDXfONUaQ-/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Predictive Analytics with Categorical Data: Advanced Regression Methods</h3>
-            <p>Logistic regression, classification modeling, and predictive statistical methods.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1FErVbhh0sbS9BuFAPcxG388RL8q3RQqM/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Statistics Foundations 4: Advanced Topics</h3>
-            <p>Advanced inferential statistics, hypothesis testing, and multivariate analytical concepts.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1dDKH1Z-g3NTyYofAXpaiH_hsb1_ah7bH/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Introduction to Business Analysis</h3>
-            <p>Core business analysis lifecycle, process mapping, and value-driven requirements.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1ulrUc33nLohckFILcGMm6_7GdjPcqT3N/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Requirements Elicitation for Business Analysis: Stakeholder Conversations</h3>
-            <p>Stakeholder interviewing, requirement gathering, and aligning business objectives.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1Us11AJoD2Q6_TsYNNUgxU6LammHn4P63/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
-        <div class="card">
-          <div>
-            <span class="card-tag">LinkedIn Learning</span>
-            <h3>Advanced Prompt Engineering Techniques</h3>
-            <p>Structured prompt design, chain-of-thought reasoning, and reliable AI outputs.</p>
-          </div>
-          <a class="btn" href="https://drive.google.com/file/d/1F1fuELBhMwLrQ8zq7T1VQ91tHyyCb4jE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open Certificate</a>
-        </div>
-
+      <div class="skills-list">
+        <span class="skill-chip">Power BI</span>
+        <span class="skill-chip">Microsoft Excel</span>
+        <span class="skill-chip">Financial Ratio Analysis</span>
+        <span class="skill-chip">Business Analysis</span>
+        <span class="skill-chip">Requirements Elicitation</span>
+        <span class="skill-chip">Statistical &amp; Predictive Analytics</span>
+        <span class="skill-chip">Data Visualization</span>
+        <span class="skill-chip">Prompt Engineering</span>
+        <span class="skill-chip">Design Thinking</span>
       </div>
     </section>
 
-    <section id="skills">
-      <h2 class="section-title">Core Analytical &amp; Technical Skills</h2>
-      <div class="skills-wrap">
-        <span class="skill-pill">Power BI &amp; Data Modeling</span>
-        <span class="skill-pill">Microsoft Excel &amp; Financial Modeling</span>
-        <span class="skill-pill">Business Analysis &amp; Requirements Elicitation</span>
-        <span class="skill-pill">Statistical &amp; Predictive Analytics</span>
-        <span class="skill-pill">Data Visualization &amp; Storytelling</span>
-        <span class="skill-pill">Financial Ratio Analysis</span>
-        <span class="skill-pill">Prompt Engineering &amp; AI Workflows</span>
-        <span class="skill-pill">Design Thinking</span>
-      </div>
-    </section>
   </main>
 
-  <footer>
-    &copy; 2026 Tejaswini Muntha &bull; MBA Business Analytics Portfolio
+  <footer class="footer">
+    &copy; 2026 Tejaswini Muntha &bull; Business Analytics Portfolio
   </footer>
 
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('.cert-item');
+      const counter = document.getElementById('cert-counter');
+      const total = items.length;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          let shown = 0;
+          items.forEach((item) => {
+            const issuer = item.getAttribute('data-issuer');
+            const visible = filter === 'all' || issuer === filter;
+            item.style.display = visible ? 'flex' : 'none';
+            if (visible) shown += 1;
+          });
+
+          counter.textContent = 'Showing ' + shown + ' of ' + total;
+        });
+      });
+    })();
+  </script>
+
 </body>
-</html>
+</html> 
